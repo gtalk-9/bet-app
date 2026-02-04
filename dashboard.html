@@ -1,0 +1,31 @@
+<h2>Dashboard</h2>
+<div id="bal"></div>
+
+<button onclick="bet()">Bet ₦100</button>
+
+<script>
+async function load(){
+ const res = await fetch("/wallet",{
+   headers:{Authorization:localStorage.token}
+ });
+ const data = await res.json();
+ bal.innerText = "Balance: ₦" + data.balance;
+}
+
+async function bet(){
+ await fetch("/bet",{
+  method:"POST",
+  headers:{
+    "Content-Type":"application/json",
+    Authorization:localStorage.token
+  },
+  body:JSON.stringify({
+    match:"Arsenal vs Chelsea",
+    amount:100,
+    odds:2.1
+  })
+ });
+ load();
+}
+load();
+</script>
